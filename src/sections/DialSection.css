@@ -1,0 +1,22 @@
+.dialsec { position: relative; }
+.dialsec--alt { background: linear-gradient(180deg, transparent, rgba(86,255,90,0.02), transparent); }
+.dialsec__inner { text-align: center; }
+.dialsec__grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.dialsec__hint {
+  margin-top: 30px;
+  color: var(--text-faint);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+}
+@media (max-width: 860px) {
+  .dialsec__grid, .dialsec__grid--rev { flex-direction: column; gap: 40px; }
+  .dialsec__grid--rev { flex-direction: column-reverse; }
+}

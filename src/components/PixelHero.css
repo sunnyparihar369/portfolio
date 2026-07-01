@@ -1,0 +1,37 @@
+.pixelhero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 0 10px rgba(86, 255, 90, 0.25));
+  animation: pixelbob 3.2s ease-in-out infinite;
+}
+@keyframes pixelbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+.pixelhero svg { display: block; image-rendering: pixelated; }
+
+.pixelhero__omni {
+  animation: omniblink 1.6s steps(1, end) infinite;
+}
+@keyframes omniblink {
+  0%, 100% { fill: #56ff5a; }
+  50% { fill: #aaffaa; }
+}
+
+.pixelhero__shadow {
+  width: 64px; height: 10px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(86,255,90,0.35), transparent 70%);
+  animation: shadowpulse 3.2s ease-in-out infinite;
+}
+@keyframes shadowpulse { 0%, 100% { transform: scaleX(1); opacity: 0.8; } 50% { transform: scaleX(0.8); opacity: 0.5; } }
+
+.pixelhero__tag {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--green);
+  opacity: 0.7;
+}

@@ -1,0 +1,6 @@
+.omniscene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;          /* sits behind page content (sections are z-index 1+) */
+  pointer-events: none;
+}

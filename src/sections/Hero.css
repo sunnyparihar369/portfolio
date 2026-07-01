@@ -1,0 +1,86 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__anchor {
+  width: min(58vh, 460px);
+  height: min(58vh, 460px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+.hero__overlay .omni-btn, .hero__overlay .hero__scroll { pointer-events: auto; }
+
+.hero__eyebrow {
+  font-family: var(--font-display);
+  color: var(--green);
+  letter-spacing: 0.4em;
+  font-size: 12px;
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+.hero__name {
+  font-size: clamp(40px, 9vw, 96px);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-shadow: var(--glow-strong);
+  margin-bottom: 6px;
+}
+.hero__role {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2.4vw, 24px);
+  color: var(--green);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.hero__tag { color: var(--text-dim); margin-top: 12px; font-size: 15px; }
+
+.hero__cta { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.hero__scroll {
+  display: block;
+  margin-top: 44px;
+  font-size: 22px;
+  color: var(--green);
+  animation: bob 1.8s ease-in-out infinite;
+}
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+.hero__pixel {
+  position: absolute;
+  left: 6%;
+  bottom: 8%;
+  z-index: 3;
+}
+@media (max-width: 900px) {
+  .hero__pixel { left: 50%; transform: translateX(-50%); bottom: 3%; scale: 0.8; }
+}
+
+/* dark vignette so text stays readable over the 3D */
+.hero__overlay::before {
+  content: '';
+  position: absolute;
+  inset: -40% -30%;
+  background: radial-gradient(ellipse at center, rgba(2,8,6,0.32) 0%, transparent 62%);
+  z-index: -1;
+}

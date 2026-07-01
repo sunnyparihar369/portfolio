@@ -1,0 +1,57 @@
+.holo { perspective: 900px; width: 100%; max-width: 420px; }
+.holo__panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(12,42,24,0.85), rgba(6,20,11,0.92));
+  border: 1px solid var(--green-dim);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--glow), inset 0 0 30px rgba(86,255,90,0.06);
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+.holo__panel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(86,255,90,0.04) 50%, transparent);
+  pointer-events: none;
+}
+.holo__scan {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0.6;
+  animation: scan 3s linear infinite;
+}
+@keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+.holo__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.holo__icon {
+  font-size: 34px;
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(86,255,90,0.08);
+  border: 1px solid var(--green-dim);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.holo__title { font-size: 19px; color: var(--text); text-shadow: var(--glow); }
+.holo__year { font-family: var(--font-display); font-size: 11px; color: var(--green); letter-spacing: 0.16em; }
+
+.holo__blurb { color: var(--text-dim); font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+
+.holo__meter { height: 8px; background: #0c2a18; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+.holo__meter-fill { height: 100%; background: linear-gradient(90deg, var(--green-deep), var(--green)); box-shadow: var(--glow); transition: width 0.6s ease; }
+
+.holo__impact { list-style: none; margin-bottom: 14px; }
+.holo__impact li { color: var(--text-dim); font-size: 13.5px; line-height: 1.5; padding-left: 18px; position: relative; margin-bottom: 6px; }
+.holo__impact li::before { content: '▸'; position: absolute; left: 0; color: var(--green); }
+
+.holo__tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.holo__tag {
+  font-family: var(--font-display);
+  font-size: 10.5px; letter-spacing: 0.08em;
+  color: var(--text-dim);
+  background: #0c2a18;
+  border: 1px solid var(--line);
+  padding: 4px 10px; border-radius: 20px;
+}
+.holo__link { font-size: 12px; padding: 10px 18px; }

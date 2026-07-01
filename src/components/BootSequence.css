@@ -1,0 +1,76 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: radial-gradient(circle at 50% 45%, #0a2417 0%, #020806 65%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  transition: opacity 0.5s ease;
+}
+.boot--flash { animation: bootflash 0.9s ease forwards; }
+@keyframes bootflash {
+  0% { background: radial-gradient(circle at 50% 45%, #0a2417 0%, #020806 65%); }
+  40% { background: #aaffaa; }
+  60% { background: #56ff5a; }
+  100% { background: #020806; opacity: 0; }
+}
+
+.boot__skip {
+  position: absolute;
+  top: 22px; right: 24px;
+  background: transparent;
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 12px; letter-spacing: 0.2em;
+  padding: 8px 16px; border-radius: 30px; cursor: pointer;
+}
+.boot__skip:hover { box-shadow: var(--glow); border-color: var(--green); }
+
+.boot__core {
+  position: relative;
+  width: 200px; height: 200px;
+  display: flex; align-items: center; justify-content: center;
+}
+.boot__ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--green);
+  border-right-color: var(--green-deep);
+  animation: spin 1.4s linear infinite;
+  box-shadow: var(--glow);
+}
+.boot__ring--2 { inset: 18px; animation-duration: 2s; animation-direction: reverse; opacity: 0.6; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.boot__face {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--green-bright), var(--green-deep));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--glow-strong);
+  animation: corepulse 1.6s ease-in-out infinite;
+}
+@keyframes corepulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+.boot__hourglass { position: relative; width: 64px; height: 64px; }
+.boot__hourglass::before, .boot__hourglass::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+  border-left: 30px solid transparent; border-right: 30px solid transparent;
+}
+.boot__hourglass::before { top: 2px; border-top: 26px solid var(--black); }
+.boot__hourglass::after { bottom: 2px; border-bottom: 26px solid var(--black); }
+
+.boot__status {
+  font-family: var(--font-display);
+  font-size: 14px; letter-spacing: 0.25em;
+  color: var(--green); text-transform: uppercase;
+  display: flex; align-items: center; gap: 10px;
+}
+.boot__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: var(--glow); animation: corepulse 1s infinite; }
+
+.boot__bar { width: 260px; height: 4px; background: #0c2a18; border-radius: 4px; overflow: hidden; }
+.boot__bar-fill { height: 100%; background: linear-gradient(90deg, var(--green-deep), var(--green)); box-shadow: var(--glow); transition: width 0.5s ease; }
