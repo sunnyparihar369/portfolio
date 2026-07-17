@@ -6,6 +6,7 @@ import BootSequence from './components/BootSequence'
 import NavRail from './components/NavRail'
 import ScrollProgress from './components/ScrollProgress'
 import CustomCursor from './components/CustomCursor'
+import MobileNav from './components/MobileNav'
 import OmnitrixScene from './components/OmnitrixScene'
 import Hero from './sections/Hero'
 import SkillsDial from './sections/SkillsDial'
@@ -77,6 +78,7 @@ export default function App() {
       <CustomCursor />
       <ScrollProgress />
       <NavRail />
+      <MobileNav />
       <main className={capMode ? 'cap-mode' : ''} style={{ opacity: booted ? 1 : 0, transition: 'opacity 0.6s ease' }}>
         <Hero tier={tier} reducedMotion={reducedMotion} active={booted} />
         <SkillsDial reducedMotion={reducedMotion} tier={tier} />

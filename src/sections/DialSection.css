@@ -20,3 +20,7 @@
   .dialsec__grid, .dialsec__grid--rev { flex-direction: column; gap: 40px; }
   .dialsec__grid--rev { flex-direction: column-reverse; }
 }
+@media (max-width: 600px) {
+  .dialsec__grid, .dialsec__grid--rev { gap: 28px; }
+  .dialsec__hint { font-size: 11px; }
+}

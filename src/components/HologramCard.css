@@ -87,3 +87,15 @@
   padding: 4px 10px; border-radius: 20px;
 }
 .holo__link { font-size: 12px; padding: 10px 18px; }
+
+@media (max-width: 600px) {
+  .holo { max-width: none; }
+  .holo__panel { padding: 16px; }
+  .holo__head { gap: 10px; margin-bottom: 10px; }
+  .holo__icon { width: 44px; height: 44px; font-size: 26px; }
+  .holo__title { font-size: 16px; }
+  .holo__blurb { font-size: 13px; }
+  .holo__impact li { font-size: 12.5px; }
+  .holo__tag { font-size: 9.5px; padding: 3px 8px; }
+  .holo__link { font-size: 11px; padding: 8px 14px; width: 100%; justify-content: center; }
+}
