@@ -8,13 +8,18 @@ export default function HologramCard({ kind, data }) {
       <AnimatePresence mode="wait">
         <motion.div
           key={data.id}
-          className="holo__panel"
+          className="holo__panel glass--edge"
           initial={{ opacity: 0, y: 16, rotateX: -12 }}
           animate={{ opacity: 1, y: 0, rotateX: 0 }}
           exit={{ opacity: 0, y: -10, rotateX: 8 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
         >
           <div className="holo__scan" />
+          {kind === 'project' && data.shot && (
+            <a className="holo__shot" href={data.link} target="_blank" rel="noreferrer">
+              <img src={data.shot} alt={`${data.name} screenshot`} loading="lazy" />
+            </a>
+          )}
           <div className="holo__head">
             <span className="holo__icon">{data.icon}</span>
             <div>

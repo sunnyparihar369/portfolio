@@ -1,13 +1,14 @@
 .holo { perspective: 900px; width: 100%; max-width: 420px; }
 .holo__panel {
   position: relative;
-  background: linear-gradient(180deg, rgba(12,42,24,0.85), rgba(6,20,11,0.92));
-  border: 1px solid var(--green-dim);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: var(--glow), inset 0 0 30px rgba(86,255,90,0.06);
+  box-shadow: var(--glass-shadow), var(--glow), inset 0 0 30px rgba(86,255,90,0.06);
   overflow: hidden;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
 }
 .holo__panel::before {
   content: '';
@@ -22,6 +23,37 @@
   animation: scan 3s linear infinite;
 }
 @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+/* live project screenshot, framed as a hologram feed */
+.holo__shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--green-dim);
+  margin-bottom: 14px;
+  box-shadow: inset 0 0 22px rgba(86, 255, 90, 0.12), 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+.holo__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: saturate(1.05) contrast(1.02);
+  transition: transform 0.5s ease;
+}
+.holo__shot:hover img { transform: scale(1.04); }
+.holo__shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(86, 255, 90, 0.10), transparent 38%),
+    repeating-linear-gradient(0deg, rgba(0, 20, 8, 0.10) 0 2px, transparent 2px 4px);
+}
 
 .holo__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .holo__icon {

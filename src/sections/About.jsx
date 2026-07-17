@@ -1,7 +1,19 @@
 import { profile } from '../data/profile'
 import Reveal from '../components/Reveal'
+import Tilt from '../components/Tilt'
 import PixelHero from '../components/PixelHero'
 import './Content.css'
+
+const ROWS = [
+  ['NAME', profile.name],
+  ['CLASS', profile.role],
+  ['BASE', profile.location],
+  ['ACADEMY', profile.education.school],
+  ['TRACK', `${profile.education.degree} · ${profile.education.cgpa}`],
+  ['STATUS', `${profile.education.note} · ${profile.education.dates}`],
+]
+
+const CHIPS = ['Dakshana Scholar', 'Student Founder', 'AI Product Builder', '3 Apps Shipped']
 
 export default function About() {
   return (
@@ -9,23 +21,35 @@ export default function About() {
       <Reveal><p className="section-label">// Identity File</p></Reveal>
       <Reveal delay={0.05}><h2 className="section-title">Plumber <span className="accent">Profile</span></h2></Reveal>
 
-      <Reveal dir="left" className="badge">
-        <div className="badge__photo">
-          <PixelHero className="badge__pixel" />
-        </div>
-        <div className="badge__body">
-          <div className="badge__row"><span className="badge__k">NAME</span><span className="badge__v">{profile.name}</span></div>
-          <div className="badge__row"><span className="badge__k">CLASS</span><span className="badge__v">{profile.role}</span></div>
-          <div className="badge__row"><span className="badge__k">BASE</span><span className="badge__v">{profile.location}</span></div>
-          <div className="badge__row"><span className="badge__k">ACADEMY</span><span className="badge__v">{profile.education.school}</span></div>
-          <div className="badge__row"><span className="badge__k">TRACK</span><span className="badge__v">{profile.education.degree} · {profile.education.cgpa}</span></div>
-          <div className="badge__row"><span className="badge__k">STATUS</span><span className="badge__v">{profile.education.note} · {profile.education.dates}</span></div>
-        </div>
-      </Reveal>
+      <div className="about__grid">
+        <Reveal dir="right" className="about__cardwrap">
+          <Tilt className="idcard glass glass--edge" max={6}>
+            <span className="corner tl" />
+            <span className="corner br" />
+            <div className="idcard__scan" />
+            <div className="idcard__photo">
+              <PixelHero className="badge__pixel" />
+            </div>
+            <div className="idcard__body">
+              {ROWS.map(([k, v]) => (
+                <div className="idrow" key={k}>
+                  <span className="idrow__k">{k}</span>
+                  <span className="idrow__v">{v}</span>
+                </div>
+              ))}
+            </div>
+          </Tilt>
+        </Reveal>
 
-      <Reveal dir="up" delay={0.1} className="about__bio">
-        {profile.about.map((p, i) => <p key={i}>{p}</p>)}
-      </Reveal>
+        <Reveal dir="up" delay={0.12} className="about__bio glass">
+          <span className="corner tr" />
+          <span className="corner bl" />
+          {profile.about.map((p, i) => <p key={i}>{p}</p>)}
+          <div className="about__chips">
+            {CHIPS.map((c) => <span className="chip" key={c}>{c}</span>)}
+          </div>
+        </Reveal>
+      </div>
     </section>
   )
 }

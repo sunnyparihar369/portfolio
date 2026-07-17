@@ -1,0 +1,195 @@
+/* Street-level layer — sits on the horizon (base of the near skyline). */
+.citystreet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 45%;
+  height: 82px;
+  pointer-events: none;
+  transform: translate3d(calc(var(--px, 0) * -20px), 0, 0);
+  will-change: transform;
+}
+
+/* ===== shops / clubs ===== */
+.citystreet__shops {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 62px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 0 4px;
+}
+.shop {
+  position: relative;
+  height: 100%;
+  min-width: 40px;
+  background: linear-gradient(180deg, #0a2013 0%, #061710 100%);
+  border: 1px solid rgba(86, 255, 90, 0.14);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+}
+/* awning strip under the sign */
+.shop__awning {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, rgba(141, 255, 122, 0.4) 0 6px, rgba(4, 20, 10, 0.6) 6px 12px);
+  opacity: 0.6;
+}
+/* neon sign */
+.shop__sign {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono), monospace;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.shop__sign--green { color: #b6ffbf; text-shadow: 0 0 6px rgba(86, 255, 90, 0.9); }
+.shop__sign--cyan { color: #bafcff; text-shadow: 0 0 6px rgba(90, 240, 255, 0.9); }
+.shop__sign--amber { color: #ffe6a6; text-shadow: 0 0 6px rgba(255, 190, 80, 0.9); }
+.shop__sign--pink {
+  color: #ffc0ee;
+  text-shadow: 0 0 7px rgba(255, 92, 216, 0.95);
+  animation: signPulse 3s ease-in-out infinite;
+}
+@keyframes signPulse { 0%, 100% { opacity: 1; } 46% { opacity: 1; } 50% { opacity: 0.45; } 54% { opacity: 1; } }
+
+/* lit shop window */
+.shop__glass {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 12px;
+  top: 34px;
+  background: linear-gradient(180deg, rgba(141, 255, 122, 0.16), rgba(86, 255, 90, 0.05));
+  border: 1px solid rgba(86, 255, 90, 0.2);
+  box-shadow: inset 0 0 8px rgba(86, 255, 90, 0.15);
+}
+/* glowing doorway */
+.shop__door {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  max-width: 18px;
+  height: 14px;
+  background: linear-gradient(180deg, rgba(141, 255, 122, 0.5), rgba(86, 255, 90, 0.18));
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 0 8px rgba(86, 255, 90, 0.5);
+}
+
+/* ===== footpath ===== */
+.citystreet__pave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  background: linear-gradient(180deg, #16281d, #0b1912);
+  border-top: 1px solid rgba(141, 255, 122, 0.18);
+}
+
+/* ===== people / lamps / benches ===== */
+.citystreet__people { position: absolute; left: 0; right: 0; bottom: 5px; height: 46px; }
+
+.person { position: relative; width: 9px; height: 22px; }
+.person__head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0c2a18;
+  box-shadow: 0 0 4px rgba(86, 255, 90, 0.4);
+}
+.person__body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 15px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #103a22, #06210f);
+  box-shadow: 0 0 5px rgba(86, 255, 90, 0.28);
+}
+
+/* street lamps */
+.lamp { position: absolute; bottom: 0; width: 4px; }
+.lamp__pole { display: block; width: 3px; height: 44px; margin: 0 auto; background: linear-gradient(180deg, #1c3c28, #0a1f14); }
+.lamp__head {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 6px;
+  border-radius: 5px;
+  background: #9dff8a;
+  box-shadow: 0 0 12px 4px rgba(141, 255, 122, 0.75);
+}
+.lamp__glow {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 90px;
+  background: radial-gradient(ellipse 40% 60% at 50% 0, rgba(141, 255, 122, 0.16), transparent 62%);
+  pointer-events: none;
+}
+
+/* benches + seated people */
+.bench { position: absolute; bottom: 0; width: 30px; height: 22px; }
+.bench__seat {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0e3a22;
+  border: 1px solid rgba(86, 255, 90, 0.3);
+  border-radius: 2px;
+}
+.bench__leg { position: absolute; bottom: 0; width: 2px; height: 6px; background: #0c2a18; }
+.bench__leg--l { left: 3px; }
+.bench__leg--r { right: 3px; }
+.person--sit { position: absolute; bottom: 6px; height: 15px; }
+.person--sit .person__body { height: 9px; }
+.person--sit-a { left: 3px; }
+.person--sit-b { left: 15px; }
+
+/* walking pedestrians */
+.walker {
+  position: absolute;
+  bottom: 2px;
+  left: -6%;
+  transform: scale(var(--sc, 1));
+  transform-origin: bottom center;
+  animation: walkX var(--dur, 22s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.walker--rev { animation-name: walkXR; }
+.walker .person { animation: personBob 0.55s ease-in-out infinite; }
+@keyframes walkX { from { left: -6%; } to { left: 106%; } }
+@keyframes walkXR { from { left: 106%; } to { left: -6%; } }
+@keyframes personBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .citystreet { transform: none !important; }
+  .walker, .walker .person, .shop__sign--pink { animation: none; }
+}

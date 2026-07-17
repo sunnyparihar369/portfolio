@@ -17,6 +17,15 @@
   transition: all 0.2s ease;
 }
 .navrail__dot:hover { background: var(--green); box-shadow: var(--glow); border-color: var(--green); }
+/* active section → pink marker that stretches into a pill */
+.navrail__dot--active {
+  height: 24px;
+  border-radius: 6px;
+  background: var(--pink);
+  border-color: var(--pink);
+  box-shadow: var(--glow-pink);
+}
+.navrail__dot--active:hover { background: var(--pink); border-color: var(--pink); }
 .navrail__label {
   position: absolute;
   right: 22px; top: 50%;

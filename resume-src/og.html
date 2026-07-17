@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        display: flex;
+        align-items: center;
+        background:
+          radial-gradient(circle at 78% 50%, rgba(86, 255, 90, 0.18), transparent 45%),
+          radial-gradient(circle at 10% 20%, rgba(11, 187, 69, 0.14), transparent 40%),
+          #02100a;
+        font-family: 'Orbitron', sans-serif;
+        color: #eafff0;
+        position: relative;
+      }
+      .grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(86,255,90,0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(86,255,90,0.05) 1px, transparent 1px);
+        background-size: 46px 46px;
+        mask-image: radial-gradient(circle at 40% 50%, black, transparent 78%);
+      }
+      .left { padding: 0 0 0 84px; position: relative; z-index: 2; max-width: 760px; }
+      .eyebrow {
+        font-family: 'JetBrains Mono', monospace;
+        color: #56ff5a; letter-spacing: 0.42em; font-size: 18px; margin-bottom: 22px;
+      }
+      .name { font-size: 92px; font-weight: 800; line-height: 0.98; letter-spacing: 0.02em; text-shadow: 0 0 40px rgba(86,255,90,0.5); }
+      .role { color: #56ff5a; font-size: 30px; letter-spacing: 0.14em; margin-top: 14px; }
+      .tag { font-family: 'JetBrains Mono', monospace; color: #a9d8ba; font-size: 20px; margin-top: 26px; letter-spacing: 0.02em; }
+      .url { font-family: 'JetBrains Mono', monospace; color: #6fae86; font-size: 17px; margin-top: 40px; letter-spacing: 0.1em; }
+
+      .omni { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); width: 380px; height: 380px; z-index: 1; }
+      .ring { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #0c1c12, #04120a 70%); border: 14px solid #05100a; box-shadow: 0 0 90px rgba(86,255,90,0.35), inset 0 0 60px rgba(0,0,0,0.6); }
+      .face { position: absolute; inset: 58px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #9dff8a, #56ff5a 55%, #0bbb45 100%); box-shadow: 0 0 80px rgba(86,255,90,0.7), inset 0 0 40px rgba(255,255,255,0.25); }
+      .hg { position: absolute; inset: 0; margin: auto; width: 150px; height: 150px; }
+      .hg::before, .hg::after { content: ''; position: absolute; left: 0; width: 0; height: 0; border-left: 75px solid transparent; border-right: 75px solid transparent; }
+      .hg::before { top: 8px; border-top: 60px solid #04140a; }
+      .hg::after { bottom: 8px; border-bottom: 60px solid #04140a; }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="left">
+      <div class="eyebrow">// OMNITRIX ONLINE</div>
+      <div class="name">SUNNY<br />PARIHAR</div>
+      <div class="role">AI PRODUCT MANAGER</div>
+      <div class="tag">An Omnitrix-powered 3D portfolio of AI products &amp; skills.</div>
+      <div class="url">sunnyparihar · portfolio</div>
+    </div>
+    <div class="omni">
+      <div class="ring"></div>
+      <div class="face"></div>
+      <div class="hg"></div>
+    </div>
+  </body>
+</html>

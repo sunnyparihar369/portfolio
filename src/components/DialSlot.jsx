@@ -30,7 +30,10 @@ export default function DialSlot({ id, items, activeIndex, onChange, reducedMoti
           <span className="dialslot__index">{String(activeIndex + 1).padStart(2, '0')}</span>
           <span className="dialslot__count">/ {String(n).padStart(2, '0')}</span>
         </div>
-        <div className="dialslot__name">{items[activeIndex].name}</div>
+        <div className="dialslot__fx" key={activeIndex}>
+          <div className="dialslot__label">{items[activeIndex].name}</div>
+          <div className="dialslot__glow" aria-hidden="true" />
+        </div>
       </div>
 
       <button className="dialslot__arrow" onClick={() => go(1)} aria-label="Next">›</button>

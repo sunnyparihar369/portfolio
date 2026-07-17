@@ -1,32 +1,36 @@
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 92vh;
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
+  padding: 0 clamp(24px, 7vw, 110px);
 }
+/* the 3D omnitrix flies to this anchor — parked on the RIGHT half */
 .hero__stage {
   position: absolute;
   inset: 0;
   z-index: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  padding-right: clamp(48px, 11vw, 220px);
 }
 .hero__anchor {
-  width: min(58vh, 460px);
-  height: min(58vh, 460px);
+  width: min(46vh, 380px);
+  height: min(46vh, 380px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
+/* text sits on the LEFT half */
 .hero__overlay {
   position: relative;
   z-index: 2;
-  text-align: center;
-  padding: 0 20px;
+  text-align: left;
+  max-width: 640px;
   pointer-events: none;
 }
 .hero__overlay .omni-btn, .hero__overlay .hero__scroll { pointer-events: auto; }
@@ -40,7 +44,7 @@
   opacity: 0.85;
 }
 .hero__name {
-  font-size: clamp(40px, 9vw, 96px);
+  font-size: clamp(40px, 8vw, 88px);
   font-weight: 800;
   text-transform: uppercase;
   text-shadow: var(--glow-strong);
@@ -55,7 +59,7 @@
 }
 .hero__tag { color: var(--text-dim); margin-top: 12px; font-size: 15px; }
 
-.hero__cta { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero__cta { margin-top: 30px; display: flex; gap: 14px; justify-content: flex-start; flex-wrap: wrap; }
 
 .hero__scroll {
   display: block;
@@ -66,21 +70,19 @@
 }
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
-.hero__pixel {
-  position: absolute;
-  left: 6%;
-  bottom: 8%;
-  z-index: 3;
-}
-@media (max-width: 900px) {
-  .hero__pixel { left: 50%; transform: translateX(-50%); bottom: 3%; scale: 0.8; }
-}
-
-/* dark vignette so text stays readable over the 3D */
+/* soft glow pool behind the text so it stays readable */
 .hero__overlay::before {
   content: '';
   position: absolute;
   inset: -40% -30%;
-  background: radial-gradient(ellipse at center, rgba(2,8,6,0.32) 0%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(2,8,6,0.45) 0%, transparent 62%);
   z-index: -1;
+}
+
+/* stack on smaller screens: text centered, omnitrix behind it */
+@media (max-width: 900px) {
+  .hero { justify-content: center; padding: 0 20px; }
+  .hero__overlay { text-align: center; max-width: none; }
+  .hero__cta { justify-content: center; }
+  .hero__stage { justify-content: center; padding-right: 0; opacity: 0.55; }
 }

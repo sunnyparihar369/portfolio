@@ -1,5 +1,6 @@
 import { experience } from '../data/achievements'
 import Reveal from '../components/Reveal'
+import Tilt from '../components/Tilt'
 import './Content.css'
 
 export default function Experience() {
@@ -12,7 +13,9 @@ export default function Experience() {
         {experience.map((e, idx) => (
           <Reveal as="div" dir="left" delay={idx * 0.1} className="timeline__item" key={e.id}>
             <div className="timeline__dot" />
-            <div className="timeline__card">
+            <Tilt className="timeline__card glass glass-sweep" max={5}>
+              <span className="corner tl" />
+              <span className="corner br" />
               <div className="timeline__top">
                 <h3 className="timeline__org">{e.org}</h3>
                 <span className="timeline__dates">{e.dates}</span>
@@ -21,7 +24,7 @@ export default function Experience() {
               <ul className="timeline__bullets">
                 {e.bullets.map((b, i) => <li key={i}>{b}</li>)}
               </ul>
-            </div>
+            </Tilt>
           </Reveal>
         ))}
       </div>

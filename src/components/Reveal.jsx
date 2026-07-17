@@ -16,8 +16,8 @@ export default function Reveal({ children, dir = 'up', delay = 0, className = ''
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, ...off }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, filter: 'blur(8px)', ...off }}
+      whileInView={{ opacity: 1, x: 0, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, delay, ease: [0.22, 0.8, 0.2, 1] }}
     >

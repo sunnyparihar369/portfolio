@@ -1,0 +1,46 @@
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button,
+  body.has-cursor .dialslot,
+  body.has-cursor .dialslot__arrow { cursor: none; }
+}
+
+.cursor__ring,
+.cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform;
+}
+.cursor__ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--green);
+  box-shadow: var(--glow);
+  transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.cursor__ring--hot {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-color: var(--pink);
+  box-shadow: var(--glow-pink);
+  background: rgba(255, 92, 216, 0.08);
+}
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+
+/* the custom cursor is decorative — hide it if the OS can't do fine pointing */
+@media (hover: none), (pointer: coarse) {
+  .cursor__ring, .cursor__dot { display: none; }
+}

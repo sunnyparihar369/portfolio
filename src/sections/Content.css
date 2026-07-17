@@ -1,93 +1,194 @@
-/* ===== About badge ===== */
-.badge {
-  display: flex;
-  gap: 24px;
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--green);
-  border-radius: 16px;
-  padding: 24px;
-  max-width: 720px;
-  box-shadow: var(--glow);
+/* Content sections share the glass system defined in styles/index.css.
+   These rules add layout + section-specific detail on top of .glass. */
+
+/* ===== About — "Plumber Profile" ID card ===== */
+.about__grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 26px;
+  align-items: start;
+  max-width: 920px;
 }
-.badge__photo { flex-shrink: 0; }
-.badge__photo {
-  width: 130px; height: 130px;
+@media (max-width: 820px) { .about__grid { grid-template-columns: 1fr; } }
+
+.about__cardwrap { min-width: 0; }
+.idcard {
+  padding: 22px;
+  border-left: 3px solid var(--green);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+.idcard__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0.5;
+  animation: idScan 3.6s linear infinite;
+  z-index: 2;
+}
+@keyframes idScan { 0% { top: 0; } 100% { top: 100%; } }
+.idcard__photo {
+  align-self: center;
+  width: 130px;
+  height: 130px;
   border-radius: 14px;
   background: radial-gradient(circle at 50% 30%, #15381f, #08190f);
   border: 1px solid var(--green-dim);
-  display: flex; align-items: flex-end; justify-content: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   box-shadow: 0 0 0 4px #0c1c12, var(--glow);
   overflow: hidden;
   padding-bottom: 6px;
 }
 .badge__pixel { transform: scale(1.15); }
 .badge__pixel .pixelhero__tag { display: none; }
-.badge__body { display: flex; flex-direction: column; justify-content: center; gap: 9px; flex: 1; }
-.badge__row { display: flex; gap: 14px; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 7px; }
-.badge__k { font-family: var(--font-display); font-size: 10.5px; letter-spacing: 0.2em; color: var(--green); width: 86px; flex-shrink: 0; }
-.badge__v { color: var(--text); font-size: 14px; }
+.idcard__body { display: flex; flex-direction: column; gap: 7px; }
+.idrow { display: flex; gap: 12px; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.idrow__k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--green); width: 74px; flex-shrink: 0; }
+.idrow__v { color: var(--text); font-size: 13.5px; }
 
-.about__bio { max-width: 720px; margin-top: 26px; }
+.about__bio { padding: 24px; }
 .about__bio p { color: var(--text-dim); line-height: 1.7; margin-bottom: 14px; font-size: 15px; }
+.about__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--green-bright);
+  background: rgba(86, 255, 90, 0.08);
+  border: 1px solid var(--green-dim);
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+.chip:first-child {
+  color: var(--pink);
+  border-color: rgba(255, 92, 216, 0.4);
+  background: rgba(255, 92, 216, 0.08);
+}
 
-/* ===== Experience timeline ===== */
+/* ===== Experience — "Mission Log" timeline ===== */
 .timeline { position: relative; max-width: 760px; margin-left: 6px; }
-.timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--green), transparent); }
-.timeline__item { position: relative; padding-left: 38px; margin-bottom: 26px; }
-.timeline__dot { position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--green); box-shadow: var(--glow); }
-.timeline__card { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--green), rgba(86, 255, 90, 0.12));
+}
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  width: 8px;
+  height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, transparent, var(--green), transparent);
+  filter: blur(2px);
+  animation: spineGlow 4s ease-in-out infinite;
+}
+@keyframes spineGlow {
+  0% { top: 0; opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.timeline__item { position: relative; padding-left: 40px; margin-bottom: 26px; }
+.timeline__dot {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: dotPulse 2.4s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(86, 255, 90, 0.5); }
+  50% { box-shadow: 0 0 22px rgba(86, 255, 90, 0.95); }
+}
+.timeline__card { padding: 20px; }
 .timeline__top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
 .timeline__org { font-size: 17px; }
-.timeline__dates { font-family: var(--font-display); font-size: 11px; color: var(--green); letter-spacing: 0.12em; }
-.timeline__role { color: var(--green); font-size: 13.5px; margin: 6px 0 10px; }
+.timeline__dates {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  background: rgba(86, 255, 90, 0.08);
+  border: 1px solid var(--green-dim);
+  border-radius: 20px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.timeline__role { color: var(--green); font-size: 13.5px; margin: 8px 0 10px; }
 .timeline__bullets { list-style: none; }
 .timeline__bullets li { color: var(--text-dim); font-size: 14px; line-height: 1.55; padding-left: 18px; position: relative; margin-bottom: 6px; }
 .timeline__bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--green); }
 
-/* ===== Achievement badges ===== */
+/* ===== Achievements — glass badge tiles ===== */
 .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
 .badges--certs { margin-top: 4px; }
 .badges__subhead { margin: 38px 0 16px; font-size: 18px; color: var(--text); }
 .badges__tile {
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 22px;
+  padding: 24px 22px;
   text-align: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.badges__tile:hover { transform: translateY(-4px); box-shadow: var(--glow); border-color: var(--green-dim); }
+.badges__tile:hover { transform: translateY(-5px); box-shadow: var(--glass-shadow), var(--glow); }
 .badges__icon {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 64px; height: 64px; border-radius: 50%;
-  background: rgba(86,255,90,0.08); border: 1px solid var(--green-dim);
-  font-size: 30px; margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(86, 255, 90, 0.22), rgba(86, 255, 90, 0.05));
+  border: 1px solid var(--green-dim);
+  box-shadow: inset 0 0 16px rgba(86, 255, 90, 0.12);
+  font-size: 30px;
+  margin-bottom: 12px;
 }
 .badges__title { font-size: 15px; margin-bottom: 8px; }
 .badges__detail { color: var(--text-dim); font-size: 13px; line-height: 1.5; }
 .badges__tile--cert { padding: 18px; }
 
-/* ===== Contact ===== */
+/* ===== Contact — "Comms Console" ===== */
 .contact { text-align: center; }
-.contact__lead { color: var(--text-dim); margin-bottom: 28px; }
-.contact__grid { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+.contact__console { max-width: 640px; margin: 0 auto; padding: 36px 30px; border-radius: 20px; }
+.contact__lead { color: var(--text-dim); margin-bottom: 26px; }
+.contact__grid { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
 .contact__btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--text);
-  padding: 14px 24px; border-radius: 40px;
-  font-family: var(--font-display); font-size: 13px; letter-spacing: 0.1em;
-  transition: all 0.2s ease;
+  padding: 12px 22px;
+  border-radius: 40px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.contact__btn:hover { border-color: var(--green); box-shadow: var(--glow); transform: translateY(-2px); }
+.contact__btn:hover { transform: translateY(-2px); box-shadow: var(--glow); }
 .contact__btn-icon {
-  width: 26px; height: 26px; border-radius: 50%;
-  background: var(--green); color: var(--ink);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 700;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .contact__resume { font-size: 14px; }
-.contact__footer { margin-top: 50px; color: var(--text-faint); font-size: 13px; border-top: 1px solid var(--line); padding-top: 22px; }
+.contact__footer { margin-top: 40px; color: var(--text-faint); font-size: 13px; border-top: 1px solid var(--line); padding-top: 22px; }
 .contact__footer span { color: var(--green); }

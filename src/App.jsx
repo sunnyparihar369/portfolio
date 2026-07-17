@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import { useDeviceTier } from './hooks/useDeviceTier'
 import BootSequence from './components/BootSequence'
 import NavRail from './components/NavRail'
 import ScrollProgress from './components/ScrollProgress'
+import CustomCursor from './components/CustomCursor'
 import OmnitrixScene from './components/OmnitrixScene'
 import Hero from './sections/Hero'
 import SkillsDial from './sections/SkillsDial'
@@ -25,6 +28,33 @@ export default function App() {
     setBooted(true)
   }
 
+  // Buttery smooth scrolling (disabled for reduced-motion). Anchor clicks are
+  // intercepted so section jumps glide too, while still driving the 3D rig.
+  useEffect(() => {
+    if (reducedMotion) return
+    const lenis = new Lenis({ duration: 1.05, smoothWheel: true })
+    let raf
+    const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop) }
+    raf = requestAnimationFrame(loop)
+    const onClick = (e) => {
+      const a = e.target.closest('a[href^="#"]')
+      if (!a) return
+      const id = a.getAttribute('href')
+      if (!id || id.length <= 1) return
+      const el = document.querySelector(id)
+      if (!el) return
+      e.preventDefault()
+      lenis.scrollTo(el)
+      history.replaceState(null, '', id)
+    }
+    document.addEventListener('click', onClick)
+    return () => {
+      cancelAnimationFrame(raf)
+      document.removeEventListener('click', onClick)
+      lenis.destroy()
+    }
+  }, [reducedMotion])
+
   // After the boot completes, honor a deep-link hash (e.g. /#projects).
   // Retry across a few frames so the 3D canvas/layout has time to settle.
   useEffect(() => {
@@ -44,6 +74,7 @@ export default function App() {
     <>
       {!booted && <BootSequence onComplete={finishBoot} reducedMotion={reducedMotion} />}
       {tier === 'high' && <OmnitrixScene reducedMotion={reducedMotion} />}
+      <CustomCursor />
       <ScrollProgress />
       <NavRail />
       <main className={capMode ? 'cap-mode' : ''} style={{ opacity: booted ? 1 : 0, transition: 'opacity 0.6s ease' }}>

@@ -49,7 +49,7 @@ export const experience = [
     id: 'crewtor-exp',
     org: 'Crewtor — JEE/NEET Mentorship Platform',
     role: 'Co-Founder & Product Lead (Part-Time)',
-    dates: 'Jan 2024 – Present',
+    dates: 'Jan 2025 – Present',
     location: 'Gurugram, India',
     bullets: [
       'Co-founded a mentorship platform pairing JEE/NEET aspirants with IITian mentors; grew to 100+ users.',

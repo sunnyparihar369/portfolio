@@ -1,0 +1,244 @@
+/* Neon-green city backdrop — behind the omnitrix + text (z-index: -1),
+   clipped to the hero box. Three parallax depth layers + road + traffic. */
+.city {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 56%, rgba(11, 187, 69, 0.16), transparent 62%),
+    linear-gradient(180deg, #010c07 0%, #02100a 38%, #041a0e 55%, #020c07 100%);
+}
+
+/* stars (sky only) */
+.city__stars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 55%;
+  background-image:
+    radial-gradient(1.3px 1.3px at 20% 24%, rgba(141, 255, 122, 0.8), transparent),
+    radial-gradient(1.1px 1.1px at 58% 14%, rgba(141, 255, 122, 0.6), transparent),
+    radial-gradient(1.3px 1.3px at 82% 30%, rgba(141, 255, 122, 0.65), transparent),
+    radial-gradient(1px 1px at 34% 36%, rgba(141, 255, 122, 0.5), transparent),
+    radial-gradient(1.2px 1.2px at 90% 12%, rgba(141, 255, 122, 0.55), transparent),
+    radial-gradient(1px 1px at 8% 40%, rgba(141, 255, 122, 0.5), transparent),
+    radial-gradient(1.1px 1.1px at 46% 9%, rgba(141, 255, 122, 0.5), transparent),
+    radial-gradient(1px 1px at 70% 42%, rgba(141, 255, 122, 0.45), transparent);
+  animation: cityTwinkle 4.5s ease-in-out infinite alternate;
+}
+@keyframes cityTwinkle { from { opacity: 0.5; } to { opacity: 1; } }
+
+/* ===== parallax skyline layers ===== */
+.city__layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 45%;
+  width: 100%;
+  height: 42%;
+  will-change: transform;
+}
+.city__layer--far {
+  filter: blur(1.6px);
+  opacity: 0.5;
+  transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -4px), 0);
+}
+.city__layer--mid {
+  opacity: 0.82;
+  transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -7px), 0);
+}
+.city__layer--near {
+  transform: translate3d(calc(var(--px, 0) * -26px), calc(var(--py, 0) * -11px), 0);
+}
+.city__bldg--near { stroke: rgba(120, 255, 150, 0.3); stroke-width: 1.1; }
+.city__bldg--mid { stroke: rgba(86, 255, 90, 0.18); stroke-width: 1; }
+.city__bldg--far { stroke: rgba(86, 255, 90, 0.1); stroke-width: 0.8; }
+
+.city__win { fill: rgba(86, 255, 90, 0.08); }
+.city__win--on { fill: rgba(141, 255, 122, 0.72); filter: drop-shadow(0 0 2px rgba(86, 255, 90, 0.7)); }
+.city__win--flicker { animation: cityWin 3.4s steps(1, end) infinite; }
+@keyframes cityWin { 0%, 88% { opacity: 1; } 90% { opacity: 0.25; } 93% { opacity: 1; } 96% { opacity: 0.4; } }
+
+/* rooftop antennas + blinking beacons */
+.city__antenna { stroke: rgba(120, 255, 150, 0.4); stroke-width: 1.4; }
+.city__beacon {
+  fill: #ff3b3b;
+  filter: drop-shadow(0 0 5px rgba(255, 59, 59, 0.9));
+  animation: beacon 1.8s ease-in-out infinite;
+}
+@keyframes beacon { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+/* haze at the horizon */
+.city__fog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 45%;
+  height: 22%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(4, 26, 14, 0.85), rgba(2, 16, 10, 0.4) 55%, transparent);
+}
+
+/* ===== road ===== */
+.city__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 45%;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(86, 255, 90, 0.07), transparent 24%),
+    linear-gradient(180deg, #14271b 0%, #0e1e14 42%, #081209 100%);
+}
+/* wet reflective sheen of the neon horizon on the asphalt */
+.city__road-sheen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(86, 255, 90, 0.14), transparent 70%);
+  filter: blur(3px);
+  opacity: 0.6;
+}
+.rlane { position: absolute; left: -2%; right: -2%; }
+.rlane--edge {
+  height: 4px;
+  background: rgba(236, 255, 240, 0.55);
+  box-shadow: 0 0 6px rgba(141, 255, 122, 0.3);
+}
+.rlane--edge-top { top: 9%; opacity: 0.55; }
+.rlane--edge-bottom { bottom: 9%; height: 5px; }
+.rlane--dash { height: 5px; }
+.rlane--l1 {
+  top: 40%;
+  background: repeating-linear-gradient(90deg, rgba(255, 236, 128, 0.9) 0 46px, transparent 46px 92px);
+  box-shadow: 0 0 8px rgba(255, 236, 128, 0.35);
+}
+.rlane--l2 {
+  top: 68%;
+  background: repeating-linear-gradient(90deg, rgba(236, 255, 240, 0.7) 0 40px, transparent 40px 88px);
+}
+.city__horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: rgba(141, 255, 122, 0.9);
+  box-shadow: 0 0 14px 3px rgba(86, 255, 90, 0.7), 0 0 40px 8px rgba(86, 255, 90, 0.3);
+}
+
+/* ===== traffic ===== */
+.city__traffic { position: absolute; inset: 0; }
+.car {
+  position: absolute;
+  left: -12%;
+  width: 48px;
+  height: 20px;
+  transform: scale(var(--scale, 1));
+  transform-origin: center bottom;
+  animation: carRun var(--dur, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.car--rev { transform: scale(var(--scale, 1)) scaleX(-1); animation-name: carRunRev; }
+/* soft light reflection on the wet road beneath the car */
+.car::after {
+  content: '';
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  top: 100%;
+  height: 12px;
+  background: radial-gradient(ellipse at 70% 0, rgba(255, 92, 216, 0.35), transparent 60%),
+              radial-gradient(ellipse at 50% 0, rgba(141, 255, 122, 0.3), transparent 65%);
+  filter: blur(4px);
+  opacity: 0.55;
+}
+.car__body {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: 48px;
+  height: 11px;
+  background: linear-gradient(180deg, #0e4a28 0%, #072a14 70%, #041307 100%);
+  border: 1px solid rgba(130, 255, 155, 0.5);
+  border-radius: 5px 8px 4px 4px;
+  box-shadow: inset 0 1px 2px rgba(141, 255, 122, 0.25), 0 0 7px rgba(86, 255, 90, 0.3);
+}
+.car__cabin {
+  position: absolute;
+  bottom: 11px;
+  left: 12px;
+  width: 22px;
+  height: 8px;
+  background: linear-gradient(180deg, #0c3c21, #082a16);
+  border: 1px solid rgba(130, 255, 155, 0.5);
+  border-bottom: none;
+  border-radius: 7px 6px 0 0;
+}
+.car__wheel {
+  position: absolute;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0a2414 38%, #020a06 40%);
+  border: 1px solid rgba(86, 255, 90, 0.45);
+}
+.car__wheel--f { right: 6px; }
+.car__wheel--r { left: 6px; }
+.car__head {
+  position: absolute;
+  right: -1px;
+  bottom: 6px;
+  width: 4px;
+  height: 5px;
+  border-radius: 2px;
+  background: #ff5cd8;
+  box-shadow:
+    0 0 8px 3px rgba(255, 92, 216, 0.95),
+    15px 2px 16px 3px rgba(255, 92, 216, 0.28),
+    28px 3px 22px 4px rgba(255, 92, 216, 0.12);
+}
+.car__tail {
+  position: absolute;
+  left: -1px;
+  bottom: 6px;
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: #ff3b3b;
+  box-shadow: 0 0 6px 1px rgba(255, 59, 59, 0.8);
+}
+@keyframes carRun { from { left: -12%; } to { left: 112%; } }
+@keyframes carRunRev { from { left: 112%; } to { left: -12%; } }
+
+/* ===== rising embers ===== */
+.city__embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.city__embers span {
+  position: absolute;
+  bottom: 6%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(141, 255, 122, 0.85);
+  box-shadow: 0 0 6px rgba(86, 255, 90, 0.85);
+  opacity: 0;
+  animation: emberRise var(--d, 8s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes emberRise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translate(var(--drift, 14px), -52vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city__stars, .city__billboard, .city__beacon, .car, .city__embers span, .city__win--flicker { animation: none; }
+  .city__layer { transform: none !important; }
+}
