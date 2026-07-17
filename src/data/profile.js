@@ -10,7 +10,7 @@ export const profile = {
     linkedin: 'https://linkedin.com/in/sunny-parihar',
     github: 'https://github.com/sunnyparihar369',
   },
-  resumeFile: '/Sunny_Parihar_AI_PM_Resume.pdf',
+  resumeFile: '/Sunny_Parihar_GS_Engineering_Resume.pdf',
   about: [
     'Product-minded builder and student entrepreneur experienced across the product lifecycle — user research, feature prioritization, MVP development, and iteration.',
     'Co-founder of an ed-tech mentorship platform (100+ users) and builder of AI-powered products using LLM APIs (Claude, OpenAI, Gemini) and modern AI development tools.',
